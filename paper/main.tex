@@ -8,14 +8,12 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
 
 \newcommand{\EE}{\mathbb{E}}
 \newcommand{\PP}{\mathbb{P}}
 \newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
 \DeclareMathOperator{\capa}{cap}
 
 \hypersetup{pdftitle={A sharper explicit bound for the Brownian intersection exponent in three dimensions},pdfauthor={Yitzchak Shmalo}}
@@ -30,69 +28,86 @@
 
 \begin{document}
 \begin{abstract}
-Let $\xi_3(1,1)$ be the intersection exponent of two independent Brownian motions in $\RR^3$. Liu recently proved $\xi_3(1,1)<0.9999$, which gives the first explicit lower bound, $1.0001$, for the growth exponent of three-dimensional loop-erased random walk. We prove $\xi_3(1,1)\le 1-9000/(2361557\log(17/5))<0.99689$. Consequently the growth exponent is at least $1.0031$, and the set of cut points of a three-dimensional Brownian path has Hausdorff dimension at least $1.0031$ almost surely. The proof follows Liu's comparison of the first and second moments of the non-intersection probability through the capacities of successive pieces of one path. It replaces the tail bound for the duration of a piece by the exact exit-time law of the three-dimensional Bessel process, and it weights the occupation measure of a piece by the equilibrium measure of the one-dimensional Riesz kernel of order one half. It also bounds an exponential moment of the total capacity instead of counting pieces of large capacity, and it lets the two radius ratios vary.
+Let $\xi_3(1,1)$ be the intersection exponent of two independent Brownian motions in $\RR^3$. Liu recently proved $\xi_3(1,1)<0.9999$, which gives the first explicit lower bound, $1.0001$, for the growth exponent of three-dimensional loop-erased random walk. We prove $\xi_3(1,1)\le 1-9000/(2361557\log(17/5))<0.99689$. Consequently the growth exponent is at least $1.0031$, and the set of cut points of a three-dimensional Brownian path has Hausdorff dimension at least $1.0031$ almost surely. The proof follows Liu's comparison of the first and second moments of the non-intersection probability and replaces his count of the parts of the path of large capacity by a bound on an exponential moment of the sum of their capacities.
 \end{abstract}
 \maketitle
 
 \section{Introduction}\label{sec:intro}
-Let $W$ and $X$ be independent Brownian motions in $\RR^3$ started uniformly on the unit sphere, and let $\sigma_r$ and $\tau_r$ be their first hitting times of the sphere $\partial B(0,r)$, so that $\sigma_1=\tau_1=0$. For $R>1$ put
+We use the notation of Liu~\cite{Liu}. Let $W$ and $X$ be independent Brownian motions in $\RR^3$ started uniformly on the unit sphere, and let $\sigma_r$ and $\tau_r$ be their first hitting times of the sphere $\partial B(0,r)$, so that $\sigma_1=\tau_1=0$. For $R>1$ put
 \begin{equation}\label{eq:QR}
 Q_R=\PP\bigl(X[0,\tau_R]\cap W[0,\sigma_R]=\varnothing\bigm| W\bigr).
 \end{equation}
-The intersection exponents $\xi_3(1,\lambda)$ are defined by $\EE Q_R^\lambda=R^{-\xi_3(1,\lambda)+o(1)}$ as $R\to\infty$. Burdzy and Lawler~\cite{BL90} proved that these exponents exist and coincide with the corresponding exponents for simple random walk. Lawler~\cite{Law89} and Burdzy and Lawler~\cite{BL90} identified $\xi_3(1,2)=1$, and Lawler~\cite{Law98} proved the up-to-constants estimates
+The intersection exponents $\xi_3(1,\lambda)$ are defined by $\EE Q_R^\lambda=R^{-\xi_3(1,\lambda)+o(1)}$ as $R\to\infty$. Burdzy and Lawler~\cite{BL90} proved that the non-intersection exponent of two Brownian paths in $\RR^3$, which is $\xi_3(1,1)$, exists and equals the corresponding exponent for simple random walk. Lawler~\cite{Law89} and Burdzy and Lawler~\cite{BL90} identified $\xi_3(1,2)=1$, and Lawler~\cite{Law98} proved the estimates
 \begin{equation}\label{eq:lawler}
 \EE Q_R\asymp R^{-\xi_3(1,1)},\qquad \EE Q_R^2\asymp R^{-1},
 \end{equation}
-together with the strict concavity of $\lambda\mapsto\xi_3(1,\lambda)$. Gao, Li, Li, Liu and Liu~\cite{GLLLL} proved that $\lambda\mapsto\xi_3(k,\lambda)$ is real analytic. No exact value of $\xi_3(1,1)$ is known; Shi, Liu, Li, Li and Deng~\cite{SLLLD} give numerical estimates of the three-dimensional exponents.
+where $f\asymp h$ means that $f/h$ is bounded above and below by positive constants, together with the strict concavity of $\lambda\mapsto\xi_3(1,\lambda)$. Gao, Li, Li, Liu and Liu~\cite{GLLLL} proved that $\lambda\mapsto\xi_3(1,\lambda)$ is real analytic. No exact value of $\xi_3(1,1)$ is known. Numerical estimates give $\xi_3(1,1)\approx0.57$--$0.58$; see Shi, Liu, Li, Li and Deng~\cite{SLLLD} and the references there.
 
-Two quantities are governed by $\xi_3(1,1)$. Lawler~\cite{Law96} proved that the set of cut points of a three-dimensional Brownian path has Hausdorff dimension $2-\xi_3(1,1)$ almost surely. Shiraishi~\cite{Shi18} proved that the growth exponent
+The exponent $\xi_3(1,1)$ determines one quantity and bounds another. Lawler~\cite{Law96} proved that the set of cut points of a three-dimensional Brownian path has Hausdorff dimension $2-\xi_3(1,1)$ almost surely, which by the numerical estimates of $\xi_3(1,1)$ is about $1.42$. Let $M_R$ be the length of the loop erasure of a simple random walk in $\ZZ^3$ run until it leaves the ball of radius $R$. Shiraishi~\cite{Shi18} proved that the growth exponent
 \[
 \beta=\lim_{R\to\infty}\frac{\log\EE M_R}{\log R}
 \]
-of three-dimensional loop-erased random walk exists, where $M_R$ is the length of the loop erasure of a simple random walk run until it leaves the ball of radius $R$, and that $2-\beta$ is the exponent of the probability that an independent walk avoids the loop erasure. Since the loop erasure is contained in the walk, $\beta\ge 2-\xi_3(1,1)$; see Liu~\cite[Section~1]{Liu}. Kozma~\cite{Koz07} proved the existence of the scaling limit of the loop erasure, and Wilson's simulations~\cite{Wil10} give $\beta\approx1.624$.
+of three-dimensional loop-erased random walk exists, and that $2-\beta$ is the exponent of the probability that an independent walk avoids the loop erasure. Since the loop erasure is contained in the walk, $\beta\ge 2-\xi_3(1,1)$; see Liu~\cite[Section~1]{Liu}. Kozma~\cite{Koz07} proved the existence of the scaling limit of the loop erasure, and Wilson's simulations~\cite{Wil10} give $\beta\approx1.624$.
 
-Because $\xi_3(1,1)\le\xi_3(1,2)=1$, both bounds above are at least one, and before Liu's work strict inequality was not known with an explicit margin. Liu~\cite{Liu} proved $\xi_3(1,1)\le 1-\delta_0<0.9999$ with $\delta_0=-\log(1-1/1800)/(4\log4)>10^{-4}$, hence $\beta>1.0001$. His argument compares $\EE Q_R^2$ with $\EE Q_R$. A piece of $W$ between the spheres of radii $r$ and $2r$ has Newtonian capacity at least $r/200$ with conditional probability at least $17/18$, and a piece of large capacity is hit by $X$ before it reaches radius $4r$ with probability at least $1/1800$. Counting pieces of large capacity along the radii $4^j$ then shows that $Q_R$ is small except on an event whose probability decays faster than $R^{-1}$. Liu remarks that the same strategy gives $\xi_3(1,1)<0.999$.
+Because $\xi_3(1,1)\le\xi_3(1,2)=1$, the dimension $2-\xi_3(1,1)$ and the lower bound for $\beta$ are at least one. Liu~\cite{Liu} gave the first explicit margin: $\xi_3(1,1)\le1-\delta_0<0.9999$ with $\delta_0=-\log(1-1/1800)/(4\log4)>10^{-4}$, hence $\beta>1.0001$. He remarks that the same strategy gives $\xi_3(1,1)<0.999$. For $1<a<b$ and $r\ge1$ let
+\[
+C_a(r)=\frac1r\,\capa\bigl(W[\sigma_r,\sigma_{ar}]\bigr),
+\]
+where $\capa$ is Newtonian capacity, normalized so that a ball of radius $r$ has capacity $r$. Liu takes $a=2$ and $b=4$. He proves that $C_2(r)\ge1/200$ with conditional probability at least $17/18$ given $W$ up to time $\sigma_r$, and that $X$, started on the sphere of radius $r$, hits $W[\sigma_r,\sigma_{2r}]$ before it reaches radius $4r$ with probability at least $C_2(r)/9$. Counting the indices $j<N$ with $C_2(4^j)\ge1/200$ gives $Q_R\le R^{-\delta_0}$ for $R=4^N$ outside an event whose probability decays faster than $R^{-1}$, and the comparison of $\EE Q_R^2$ with $\EE Q_R$ through~\eqref{eq:lawler} gives the bound.
 
-We keep Liu's strategy and sharpen each of its estimates.
+The count uses $C_2(4^j)$ only through the event $\{C_2(4^j)\ge1/200\}$: a value below $1/200$ contributes nothing, and a value above it contributes as if it were $1/200$. We use the sum of the $C_a(b^j)$ instead. Liu's hitting estimate holds for all $1<a<b$ with the constant $g(a,b)=(b-1)(b-a)/((1+a)(b^2+a))$ (Lemma~\ref{lem:hit}), and it gives, for $R=b^N$,
+\[
+Q_R\le\exp\Bigl(-g(a,b)\sum_{j=0}^{N-1}C_a(b^j)\Bigr).
+\]
+For all $s,u>0$ we prove (Proposition~\ref{prop:moment})
+\[
+\EE\bigl[e^{-sC_a(r)}\bigm|\mathcal F_{\sigma_r}\bigr]\le m(a,u,s)
+=2a\,\overline\Phi\Bigl(\frac{a-1}{\sqrt u}\Bigr)+\frac{J}{es}\sqrt{\frac{2}{\pi u}},
+\qquad J=\frac{\pi\sqrt2}{B(\frac34,\frac34)},
+\]
+where $(\mathcal F_t)$ is the filtration of $W$, $\overline\Phi$ is the standard Gaussian tail and $B$ is the Beta function. Multiplying these bounds over $j$ and applying Markov's inequality shows that if $e^{sc}m(a,u,s)<1/b$ for some $c>0$, then $\xi_3(1,1)\le1-g(a,b)c/\log b$ (Proposition~\ref{prop:criterion}). The first term of $m$ bounds the probability that $W$ goes from radius $r$ to radius $ar$ in time less than $ur^2$. It comes from the identity $\PP(\tau_a\in dt)=a\,\PP_1(T\in dt,\ Y_T=a)$, in which $\tau_a$ is the time at which a Brownian motion in $\RR^3$ started at radius one leaves the ball of radius $a$, and $T$ is the time at which a one-dimensional Brownian motion $Y$ started at one leaves $(0,a)$ (Lemma~\ref{lem:exit}); Liu uses Doob's inequality at this step. The constant $J$ is the value of $\iint|v-w|^{-1/2}\rho(dv)\,\rho(dw)$ for the equilibrium measure $\rho$ of the kernel $|v-w|^{-1/2}$ on $[0,1]$, given by M.~Riesz's formula (Lemma~\ref{lem:energy}). For Lebesgue measure, which Liu uses to weight the occupation measure of $W$ over a time interval, the value is $8/3$.
 
 \begin{theorem}\label{thm:main}
+The intersection exponent satisfies
 \[
-\xi_3(1,1)\le 1-\delta_1,\qquad \delta_1=\frac{9000}{2361557\,\log(17/5)}=0.0031141702\ldots
+\xi_3(1,1)\le 1-\delta_1,\qquad \delta_1=\frac{9000}{2361557\,\log(17/5)}=0.0031141702\ldots.
 \]
 In particular $\xi_3(1,1)<0.99689$. Consequently $\beta\ge1+\delta_1>1.0031$, and the set of cut points of a three-dimensional Brownian path has Hausdorff dimension at least $1+\delta_1$ almost surely.
 \end{theorem}
 
-The margin $\delta_1$ is about $31$ times Liu's $\delta_0$. As in~\cite{Liu}, we fix numbers $1<a<b$, cut the path $W$ at the spheres of radii $b^j$, and use the piece of $W$ between the spheres of radii $b^j$ and $ab^j$; Liu takes $a=2$ and $b=4$. Four changes produce the improvement. First, the time a Brownian motion started at radius one needs to reach radius $a$ is the exit time of a three-dimensional Bessel process. Its law is $a$ times the law of the time a one-dimensional Brownian motion started at one reaches $a$ before $0$ (Lemma~\ref{lem:exit}), and the reflection principle then gives a Gaussian tail in place of Doob's inequality. Second, the occupation measure of a piece is weighted in time by the equilibrium measure of the kernel $|v-w|^{-1/2}$ on $[0,1]$, whose energy is given by M.~Riesz's formula (Lemma~\ref{lem:energy}). Third, we bound the conditional exponential moment of the normalized capacity of each piece and multiply these bounds along the layers. This uses the whole distribution of the capacities rather than one threshold. Fourth, $a$ and $b$ are free. The hitting estimate (Lemma~\ref{lem:hit}) is Liu's Lemma~2.1 for general $a$ and $b$, with the same proof.
+The margin $\delta_1$ is $31$ times $\delta_0$ and $3.1$ times the margin $10^{-3}$ of Liu's remark. It is obtained from the criterion above at $a=19/10$, $b=17/5$, $u=81/730$, $s=43/2$ and $c=5/121$. Most of the gain comes from the exponential moment together with Lemma~\ref{lem:exit}: with Liu's radii $a=2$, $b=4$ and with Lebesgue measure in place of $\rho$, the criterion gives a margin of about $3.0\cdot10^{-3}$. Numerically, the supremum of $g(a,b)c/\log b$ over the parameters allowed by the criterion is about $3.13\cdot10^{-3}$, attained near $a=1.86$ and $b=3.36$.
 
-The bound remains far from the numerical estimates in~\cite{SLLLD}, and the method loses information in several places: the capacity of a piece is compared with Newtonian rather than relative capacity, and the energy of the occupation measure is replaced by its mean through the inequality $e^{-s/y}\le y/(es)$. The parameters in Section~\ref{sec:proof} were found by a coarse search and are not optimal.
+The bound remains far from the numerical value of $\xi_3(1,1)$. The argument loses in two places: the capacity of the piece $W[\sigma_r,\sigma_{ar}]$ is compared with Newtonian rather than relative capacity, and the energy of its occupation measure is replaced by its mean through the inequality $e^{-s/y}\le y/(es)$.
 
 \section{Capacity and a hitting estimate}\label{sec:hit}
 For a compact set $K\subset\RR^3$ we use Newtonian capacity normalized as in~\cite{Liu},
 \[
 \capa(K)=\Bigl[\inf_{\mu\in\mathcal P(K)}I(\mu)\Bigr]^{-1},\qquad I(\mu)=\iint\frac{\mu(dx)\,\mu(dy)}{|x-y|},
 \]
-where $\mathcal P(K)$ is the set of probability measures on $K$ and $1/\infty=0$. A closed ball of radius $r$ has capacity $r$, and $\capa(K)\ge 1/I(\mu)$ for every $\mu\in\mathcal P(K)$. For a Brownian motion $Y$ write $H_K=\inf\{t\ge0:Y_t\in K\}$, which allows hitting at time zero, and let $\tau_{\rho}$ be its first exit time from $B(0,\rho)$.
+where $\mathcal P(K)$ is the set of probability measures on $K$, $I(\mu)$ is the energy of $\mu$, and $1/\infty=0$. A closed ball of radius $r$ has capacity $r$, and $\capa(K)\ge 1/I(\mu)$ for every $\mu\in\mathcal P(K)$. For a Brownian motion in $\RR^3$, $\PP_x$ denotes probability when it starts at $x$, $H_K$ is its first hitting time of $K$, which allows hitting at time zero, and $\tau_q$ is its first exit time from $B(0,q)$.
 
-\begin{lemma}\label{lem:hit}
-Let $1<a<b$, $r>0$, let $K\subset\overline B(0,ar)$ be compact and let $|x|\le r$. Then, with the positive constant $g(a,b)$ given below,
+\begin{lemma}[Liu~{\cite[Lemma~2.1]{Liu}} for $a=2$, $b=4$]\label{lem:hit}
+Let $1<a<b$, $r>0$, let $K\subset\overline B(0,ar)$ be compact and let $|x|\le r$. Then
 \[
 \PP_x\bigl(H_K<\tau_{br}\bigr)\ge \frac{g(a,b)}{r}\capa(K),\qquad g(a,b)=\frac1{1+a}-\frac{b}{b^2+a}=\frac{(b-1)(b-a)}{(1+a)(b^2+a)}.
 \]
 \end{lemma}
 
 \begin{proof}
-Let $D=B(0,br)$ and let $G_D$ be its Dirichlet Green function normalized to have singularity $|x-y|^{-1}$, that is $2\pi$ times the occupation density of Brownian motion with generator $\frac12\Delta$ killed on leaving $D$. For $x\ne y$ in $D$ it is given in terms of the distance $d$ and the quantity $A$ below by
+The proof of~\cite[Lemma~2.1]{Liu} applies with $D=B(0,br)$ in place of $B(0,4r)$; only the lower bound on the Green function changes. Let $G_D$ be the Dirichlet Green function of $D$ normalized to have singularity $|x-y|^{-1}$, that is $2\pi$ times the occupation density of Brownian motion with generator $\frac12\Delta$ killed on leaving $D$. For $x\ne y$ in $D$ let $d=|x-y|$ and let $A=(b^2r^2-|x|^2)(b^2r^2-|y|^2)/(b^2r^2)$. Then, by~\cite[(2.3)]{Liu},
 \[
-G_D(x,y)=\frac1d-\frac1{\sqrt{d^2+A}},\qquad d=|x-y|,\qquad A=\frac{(b^2r^2-|x|^2)(b^2r^2-|y|^2)}{b^2r^2},
+G_D(x,y)=\frac1d-\frac1{\sqrt{d^2+A}}.
 \]
-as in~\cite[(2.3)]{Liu}. For $|x|\le r$ and $|y|\le ar$ we have $d\le(1+a)r$ and $A\ge(b^2-1)(b^2-a^2)r^2/b^2$. The function $d^{-1}-(d^2+A)^{-1/2}$ decreases in $d>0$ and increases in $A>0$, and
+For $|x|\le r$ and $|y|\le ar$ we have $d\le(1+a)r$ and $A\ge(b^2-1)(b^2-a^2)r^2/b^2$. The function $d^{-1}-(d^2+A)^{-1/2}$ decreases in $d>0$ and increases in $A>0$, and
 \[
 (1+a)^2+\frac{(b^2-1)(b^2-a^2)}{b^2}=\frac{(b^2+a)^2}{b^2},
 \]
-so $G_D(x,y)\ge g(a,b)/r$. If $\capa(K)=0$ there is nothing to prove. If $x\in K$ the left side equals one, while $\capa(K)\le ar$ and $ag(a,b)<a/(1+a)<1$. Otherwise let $e_K^D$ be the equilibrium measure of $K$ relative to $G_D$; its total mass is the relative capacity $\capa_D(K)$, and $\PP_x(H_K<\tau_{br})=\int G_D(x,y)\,e_K^D(dy)$ for $x\in D\setminus K$; see~\cite{BdH} and~\cite[Section~2]{Liu}. Since $G_D(y,z)\le|y-z|^{-1}$ for $y,z\in D$, the variational definitions give $\capa_D(K)\ge\capa(K)$, and the lower bound on $G_D$ completes the proof.
+so $G_D(x,y)\ge g(a,b)/r$. The rest is Liu's argument. For $x\in D\setminus K$ the hitting probability equals $\int G_D(x,y)\,e_K^D(dy)$, where $e_K^D$ is the equilibrium measure of $K$ relative to $G_D$; its mass, the relative capacity of $K$, is at least $\capa(K)$ because $G_D(y,z)\le|y-z|^{-1}$; see~\cite{BdH} and~\cite[Section~2]{Liu}. For $x\in K$ the left side equals one, while $\capa(K)\le ar$ and $ag(a,b)<a/(1+a)<1$.
 \end{proof}
 
 \section{The capacity of one piece}\label{sec:piece}
+This section bounds the conditional exponential moment of $C_a(r)$ (Proposition~\ref{prop:moment}). The two ingredients are a bound on the probability that the path goes quickly from radius $r$ to radius $ar$, and an energy estimate for the occupation measure of the piece $W[\sigma_r,\sigma_{ar}]$.
+
 \subsection{The time to cross a shell}
 \begin{lemma}\label{lem:exit}
 Let $a>1$, let $V$ be a Brownian motion in $\RR^3$ with $|V_0|=1$, and let $\tau_a$ be its first exit time from $B(0,a)$. Let $Y$ be a one-dimensional Brownian motion started at $1$, let $H_y$ be its first hitting time of $y$ and $T=H_0\wedge H_a$. Then $\PP(\tau_a\in dt)=a\,\PP_1(T\in dt,\ Y_T=a)$ as measures on $(0,\infty)$, and for every $u>0$
@@ -128,18 +143,18 @@ so $k'(x)=-6\varphi(x)/(x^2(x^2+3)^2)<0$. As $k(x)\to0$ when $x\to\infty$, $k>0$
 Let $\rho$ be the probability measure on $[0,1]$ with density $[v(1-v)]^{-1/4}/B(\frac34,\frac34)$, where $B$ is the Beta function.
 
 \begin{lemma}\label{lem:energy}
-For every $v\in[0,1]$, $\int_0^1|v-w|^{-1/2}\rho(dw)=J$, where
+For every $v\in(0,1)$, $\int_0^1|v-w|^{-1/2}\rho(dw)=J$, where
 \[
-J=\frac{\pi\sqrt2}{B(\frac34,\frac34)}=2.62205755\ldots<\frac{21}{8}.
+J=\frac{\pi\sqrt2}{B(\frac34,\frac34)}=2.62205755\ldots.
 \]
 In particular $\iint|v-w|^{-1/2}\rho(dv)\rho(dw)=J$.
 \end{lemma}
 
 \begin{proof}
-M.~Riesz's formula for the equilibrium measure of a ball (see Landkof~\cite[Appendix]{Lan}) states that for $0<\alpha<2$, in dimension one, $\int_{-1}^1|x-y|^{\alpha-1}(1-y^2)^{-\alpha/2}dy=\pi/\sin(\pi\alpha/2)$ for $|x|<1$. With $\alpha=\frac12$ this is $\pi\sqrt2$. The substitution $x=2v-1$, $y=2w-1$ turns $|x-y|^{-1/2}(1-y^2)^{-1/4}dy$ into $|v-w|^{-1/2}[w(1-w)]^{-1/4}dw$, because the factors $2^{-1/2}$, $4^{-1/4}$ and $2$ multiply to one. The case $v\in\{0,1\}$ follows by monotone convergence.
+M.~Riesz's formula for the equilibrium measure of a ball (see Landkof~\cite[Appendix]{Lan}) states that for $0<\alpha<2$, in dimension one, $\int_{-1}^1|x-y|^{\alpha-1}(1-y^2)^{-\alpha/2}dy=\pi/\sin(\pi\alpha/2)$ for $|x|<1$. With $\alpha=\frac12$ this is $\pi\sqrt2$. The substitution $x=2v-1$, $y=2w-1$ turns $|x-y|^{-1/2}(1-y^2)^{-1/4}dy$ into $|v-w|^{-1/2}[w(1-w)]^{-1/4}dw$, because the factors $2^{-1/2}$, $4^{-1/4}$ and $2$ multiply to one. Since $\rho$ has no atoms, integrating over $v$ gives the double integral.
 \end{proof}
 
-For the use made of it below, only the inequality $\iint|v-w|^{-1/2}\rho(dv)\rho(dw)\le 21/8$ matters. The uniform time weight used in~\cite{Liu} has energy $8/3$, and $\rho$ minimizes this energy over probability measures on $[0,1]$.
+For Lebesgue measure on $[0,1]$, which~\cite{Liu} uses, the double integral equals $8/3$, and $\rho$ minimizes it over probability measures on $[0,1]$.
 
 \subsection{An exponential moment of the capacity}
 Fix $1<a<b$. For $r\ge1$ let
@@ -164,11 +179,11 @@ For $v\ne w$, $V_{tv}-V_{tw}$ is a centered Gaussian vector with covariance $t|v
 \[
 \EE\bigl[rI(\mu)\bigm|\mathcal F_{\sigma_r}\bigr]=\frac{r}{\sqrt t}\sqrt{\frac2\pi}\iint|v-w|^{-1/2}\rho(dv)\rho(dw)=J\sqrt{\frac{2}{\pi u}}.
 \]
-On $\{\sigma_{ar}-\sigma_r\ge t\}$ the measure $\mu$ is supported on $K_a(r)$, so $C_a(r)\ge 1/(rI(\mu))$, and $I(\mu)\in(0,\infty)$ almost surely. Since $ye^{-y}\le e^{-1}$ for $y>0$, we have $e^{-s/y}\le y/(es)$ for $y>0$. Hence, pointwise,
+On $\{\sigma_{ar}-\sigma_r\ge t\}$ the measure $\mu$ is supported on $K_a(r)$, so $C_a(r)\ge 1/(rI(\mu))$, and $I(\mu)\in(0,\infty)$ almost surely. Since $ye^{-y}\le e^{-1}$ for $y>0$, we have $e^{-s/y}\le y/(es)$ for $y>0$. Hence, pointwise, with $\mathbf 1$ denoting an indicator,
 \[
 e^{-sC_a(r)}\le \mathbf 1\{\sigma_{ar}-\sigma_r<t\}+\frac{rI(\mu)}{es},
 \]
-and taking conditional expectations proves the claim. No independence between the crossing time and the energy is used.
+and taking conditional expectations proves the claim.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
@@ -182,7 +197,7 @@ For $N\ge1$ let $r_j=b^j$ for $0\le j\le N$, $R=b^N$, $C_j=C_a(r_j)$ and $S_N=\s
 \PP(S_N<cN)\le e^{scN}\EE e^{-sS_N}\le\beta_*^N=R^{-\gamma},\qquad \gamma=\frac{-\log\beta_*}{\log b}>1.
 \end{equation}
 
-Now fix the path $W$. For each $j$, the compact set $K_a(r_j)$ lies in $W[0,\sigma_R]$, because $ar_j<r_{j+1}\le R$. Let $A_j$ be the event that $X[\tau_{r_j},\tau_{r_{j+1}}]$ does not meet $K_a(r_j)$. At time $\tau_{r_j}$ the motion $X$ is on the sphere of radius $r_j$, so by Lemma~\ref{lem:hit} and the strong Markov property of $X$,
+The rest of the proof follows~\cite[Lemma~4.2 and the proof of Theorem~1.1]{Liu}, with the bound $1-g(a,b)C_j$ in place of $(1-1/1800)^{\mathbf 1\{C_j\ge1/200\}}$. Fix the path $W$. For each $j$, the compact set $K_a(r_j)$ lies in $W[0,\sigma_R]$, because $ar_j<r_{j+1}\le R$. Let $A_j$ be the event that $X[\tau_{r_j},\tau_{r_{j+1}}]$ does not meet $K_a(r_j)$. At time $\tau_{r_j}$ the motion $X$ is on the sphere of radius $r_j$, so by Lemma~\ref{lem:hit} and the strong Markov property of $X$,
 \[
 \PP\bigl(A_j\bigm|\mathcal F^X_{\tau_{r_j}},W\bigr)\le 1-g(a,b)C_j,
 \]
@@ -190,7 +205,7 @@ where $\mathcal F^X$ is the filtration of $X$. The events $A_0,\ldots,A_{j-1}$ a
 \begin{equation}\label{eq:Qprod}
 Q_R\le\prod_{j=0}^{N-1}\bigl(1-g(a,b)C_j\bigr)\le e^{-g(a,b)S_N}.
 \end{equation}
-All factors lie in $[0,1]$ because $0\le C_j\le a$ and $ag(a,b)<1$. Neither path is required to stay in an annulus.
+All factors lie in $[0,1]$ because $0\le C_j\le a$ and $ag(a,b)<1$.
 
 Let $\delta=g(a,b)c/\log b$. On $\{S_N\ge cN\}$, \eqref{eq:Qprod} gives $Q_R\le e^{-g(a,b)cN}=R^{-\delta}$, so $Q_R^2\le R^{-\delta}Q_R$; elsewhere $Q_R^2\le1$. By~\eqref{eq:tail},
 \[
@@ -208,9 +223,9 @@ Then $g(a,b)=1800/19517$, and $g(a,b)c/\log b=\delta_1$ because $1800\cdot5=9000
 
 The argument of $\overline\Phi$ is $x=(a-1)/\sqrt u$ with $x^2=73/10$. By Lemma~\ref{lem:mills},
 \[
-2a\,\overline\Phi(x)<\frac{19}{5}\cdot\frac{e^{-73/20}}{\sqrt{2\pi}}\cdot\frac{93/10}{x\cdot103/10}=0.0131674\ldots,
+2a\,\overline\Phi(x)<\frac{19}{5}\cdot\frac{e^{-73/20}}{\sqrt{2\pi}}\cdot\frac{93/10}{x\cdot103/10}=0.0131674\ldots.
 \]
-while the exact value is $0.0131013\ldots$. By Lemma~\ref{lem:energy},
+By Lemma~\ref{lem:energy},
 \[
 \frac{J}{es}\sqrt{\frac{2}{\pi u}}=\frac{2J}{43e}\sqrt{\frac{1460}{81\pi}}=0.1074653\ldots
 \]
@@ -221,9 +236,6 @@ Thus $m(a,u,s)<0.120633<151/1250$, and
 Proposition~\ref{prop:criterion} gives $\xi_3(1,1)\le1-\delta_1$, and $\delta_1=0.00311417\ldots$. The bounds on $\beta$ and on the dimension of cut points follow from $\beta\ge2-\xi_3(1,1)$ and from Lawler's identification of that dimension as $2-\xi_3(1,1)$, recalled in Section~\ref{sec:intro}.
 \end{proof}
 
-\begin{remark}\label{rem:liu}
-With $a=2$, $b=4$, the uniform time weight, Doob's inequality in place of Lemma~\ref{lem:exit} and a count of the layers with $C_j\ge1/200$, the argument above is the proof in~\cite{Liu}. Lemma~\ref{lem:exit} alone, at $a=2$, improves the crossing bound $5^{3/2}e^{-10}\approx5.1\cdot10^{-4}$ used there for $u=1/25$ to $4\overline\Phi(5)\approx1.1\cdot10^{-6}$. The largest gain comes from the exponential moment: in~\eqref{eq:Qprod} every layer contributes in proportion to its capacity, while a count of layers above a threshold discards the capacity of the layers below it and most of the capacity of those above it.
-\end{remark}
 
 \section*{Acknowledgements and funding}
 This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the details behind the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
@@ -234,14 +246,12 @@ The research presented here was supported by the European Research Council (ERC)
 The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-Codex (OpenAI, GPT-6.1) developed the argument and wrote verification scripts. Claude Opus~5.5 (Anthropic) checked the proofs and every constant independently, wrote a second script and wrote the paper.
+Codex (OpenAI, GPT-6.1) developed the argument. Claude Opus~5.5 (Anthropic) checked the proofs and every constant independently, wrote the verification script and wrote the paper. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
 
-The method is Runsheng Liu's~\cite{Liu}. The comparison of the first and second moments of $Q_R$ through the capacities of successive pieces of the path is his, as are the hitting estimate through the Green function of a ball and the occupation-measure lower bound for the capacity of a piece; Lemma~\ref{lem:hit} is his Lemma~2.1 with general radii. The existence of the exponents and the estimates~\eqref{eq:lawler} are due to Burdzy and Lawler~\cite{BL90} and Lawler~\cite{Law89,Law98}. The cut-point dimension is Lawler's~\cite{Law96} and the growth exponent of loop-erased random walk is Shiraishi's~\cite{Shi18}. The equilibrium formula in Lemma~\ref{lem:energy} is M.~Riesz's, as presented by Landkof~\cite{Lan}, and the continued fraction behind Lemma~\ref{lem:mills} is Laplace's.
-
-New here are the crossing-time bound of Lemma~\ref{lem:exit}, the Riesz equilibrium weight in the energy estimate, the exponential moment of Proposition~\ref{prop:moment} and its product over the layers in Proposition~\ref{prop:criterion}, and the free choice of the two radius ratios. Together they give Theorem~\ref{thm:main}, whose margin below one is about $31$ times the margin in Liu's bound. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+The method is Runsheng Liu's~\cite{Liu}: the comparison of the first and second moments of $Q_R$ through the capacities of successive pieces of the path, the hitting estimate of Lemma~\ref{lem:hit} and the occupation-measure lower bound for the capacity of a piece. The existence of $\xi_3(1,1)$ and the estimates~\eqref{eq:lawler} are due to Burdzy and Lawler~\cite{BL90} and Lawler~\cite{Law89,Law98}. Lawler~\cite{Law96} identified the dimension of cut points and Shiraishi~\cite{Shi18} the growth exponent. The formula of Lemma~\ref{lem:energy} is M.~Riesz's~\cite{Lan}. New here are the exponential moment bound of Proposition~\ref{prop:moment} and its product over the pieces in Proposition~\ref{prop:criterion}, which replaces Liu's count of pieces of large capacity.
 
 \section*{Data availability}
-The proofs do not depend on computation. The \LaTeX{} source of the paper and a Python script are available at \url{https://github.com/yspennstate/brownian-intersection-exponent-bound/tree/v1.0}. The script checks the Green function minimum on a grid, the constancy of the potential in Lemma~\ref{lem:energy} at several points, and every constant in the proof of Theorem~\ref{thm:main}, at sixty significant digits.
+The proof of Theorem~\ref{thm:main} uses the decimal values of the constants displayed in Section~\ref{sec:proof} and no other computation. The \LaTeX{} source of the paper and a Python script are available at \url{https://github.com/yspennstate/brownian-intersection-exponent-bound/tree/v1.1}. The script checks the Green function minimum on a grid, the constancy of the potential in Lemma~\ref{lem:energy} at several points, and every constant in the proof of Theorem~\ref{thm:main}, at sixty significant digits.
 
 \begin{thebibliography}{99}
 \bibitem{BdH} A.~Bovier and F.~den~Hollander, \emph{Metastability: a potential-theoretic approach}, Springer, Cham, 2015.
@@ -250,7 +260,7 @@ The proofs do not depend on computation. The \LaTeX{} source of the paper and a 
 \bibitem{Koz07} G.~Kozma, \emph{The scaling limit of loop-erased random walk in three dimensions}, Acta Math. 199 (2007), 29--152.
 \bibitem{Lan} N.~S.~Landkof, \emph{Foundations of modern potential theory}, Springer, Berlin, 1972.
 \bibitem{Law89} G.~F.~Lawler, \emph{Intersections of random walks with random sets}, Israel J. Math. 65 (1989), 113--132.
-\bibitem{Law96} G.~F.~Lawler, \emph{Hausdorff dimension of cut points for Brownian motion}, Electron. Comm. Probab. 1 (1996), 1--20.
+\bibitem{Law96} G.~F.~Lawler, \emph{Hausdorff dimension of cut points for Brownian motion}, Electron. J. Probab. 1 (1996), paper~2, 1--20, doi:10.1214/EJP.v1-2.
 \bibitem{Law98} G.~F.~Lawler, \emph{Strict concavity of the intersection exponent for Brownian motion in two and three dimensions}, Math. Phys. Electron. J. 4 (1998), paper~5, 1--67.
 \bibitem{Liu} R.~Liu, \emph{An explicit lower bound for the growth exponent of three-dimensional loop-erased random walk}, preprint (2026), arXiv:2609.18643.
 \bibitem{RY} D.~Revuz and M.~Yor, \emph{Continuous martingales and Brownian motion}, third edition, Springer, Berlin, 1999.
