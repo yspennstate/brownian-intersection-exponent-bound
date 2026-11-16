@@ -28,12 +28,12 @@
 
 \begin{document}
 \begin{abstract}
-Let $\xi_3(1,1)$ be the intersection exponent of two independent Brownian motions in $\RR^3$. Liu recently proved $\xi_3(1,1)<0.9999$, which gives the first explicit lower bound, $1.0001$, for the growth exponent of three-dimensional loop-erased random walk. We prove $\xi_3(1,1)\le 1-9000/(2361557\log(17/5))<0.99689$. Consequently the growth exponent is at least $1.0031$, and the set of cut points of a three-dimensional Brownian path has Hausdorff dimension at least $1.0031$ almost surely. The proof follows Liu's comparison of the first and second moments of the non-intersection probability and replaces his count of the parts of the path of large capacity by a bound on an exponential moment of the sum of their capacities.
+Let $\xi_3(1,1)$ be the intersection exponent of two independent Brownian motions in $\RR^3$. Liu proved $\xi_3(1,1)<0.9999$, which gives the first explicit lower bound, $1.0001$, for the growth exponent of three-dimensional loop-erased random walk. We prove $\xi_3(1,1)\le 1-9000/(2361557\log(17/5))<0.99689$. Consequently the growth exponent is at least $1.0031$, and the set of cut points of a three-dimensional Brownian path has Hausdorff dimension at least $1.0031$ almost surely. The proof follows Liu's comparison of the first and second moments of the non-intersection probability and replaces his count of the pieces of the path of large capacity by a bound on an exponential moment of the sum of the capacities of all the pieces.
 \end{abstract}
 \maketitle
 
 \section{Introduction}\label{sec:intro}
-We use the notation of Liu~\cite{Liu}. Let $W$ and $X$ be independent Brownian motions in $\RR^3$ started uniformly on the unit sphere, and let $\sigma_r$ and $\tau_r$ be their first hitting times of the sphere $\partial B(0,r)$, so that $\sigma_1=\tau_1=0$. For $R>1$ put
+Let $W$ and $X$ be independent Brownian motions in $\RR^3$ started uniformly on the unit sphere, and let $\sigma_r$ and $\tau_r$ be their first hitting times of the sphere $\partial B(0,r)$, so that $\sigma_1=\tau_1=0$. For $R>1$ put
 \begin{equation}\label{eq:QR}
 Q_R=\PP\bigl(X[0,\tau_R]\cap W[0,\sigma_R]=\varnothing\bigm| W\bigr).
 \end{equation}
@@ -53,7 +53,7 @@ Because $\xi_3(1,1)\le\xi_3(1,2)=1$, the dimension $2-\xi_3(1,1)$ and the lower 
 \[
 C_a(r)=\frac1r\,\capa\bigl(W[\sigma_r,\sigma_{ar}]\bigr),
 \]
-where $\capa$ is Newtonian capacity, normalized so that a ball of radius $r$ has capacity $r$. Liu takes $a=2$ and $b=4$. He proves that $C_2(r)\ge1/200$ with conditional probability at least $17/18$ given $W$ up to time $\sigma_r$, and that $X$, started on the sphere of radius $r$, hits $W[\sigma_r,\sigma_{2r}]$ before it reaches radius $4r$ with probability at least $C_2(r)/9$. Counting the indices $j<N$ with $C_2(4^j)\ge1/200$ gives $Q_R\le R^{-\delta_0}$ for $R=4^N$ outside an event whose probability decays faster than $R^{-1}$, and the comparison of $\EE Q_R^2$ with $\EE Q_R$ through~\eqref{eq:lawler} gives the bound.
+where $\capa$ is Newtonian capacity, normalized so that a ball of radius $r$ has capacity $r$. We call $W[\sigma_r,\sigma_{ar}]$ a piece of the path. Liu takes $a=2$ and $b=4$. He proves that $C_2(r)\ge1/200$ with conditional probability at least $17/18$ given $W$ up to time $\sigma_r$, and that $X$, started on the sphere of radius $r$, hits $W[\sigma_r,\sigma_{2r}]$ before it reaches radius $4r$ with probability at least $C_2(r)/9$. Counting the indices $j<N$ with $C_2(4^j)\ge1/200$ gives $Q_R\le R^{-\delta_0}$ for $R=4^N$ outside an event whose probability decays faster than $R^{-1}$, and the comparison of $\EE Q_R^2$ with $\EE Q_R$ through~\eqref{eq:lawler} gives the bound.
 
 The count uses $C_2(4^j)$ only through the event $\{C_2(4^j)\ge1/200\}$: a value below $1/200$ contributes nothing, and a value above it contributes as if it were $1/200$. We use the sum of the $C_a(b^j)$ instead. Liu's hitting estimate holds for all $1<a<b$ with the constant $g(a,b)=(b-1)(b-a)/((1+a)(b^2+a))$ (Lemma~\ref{lem:hit}), and it gives, for $R=b^N$,
 \[
@@ -251,7 +251,7 @@ Codex (OpenAI, GPT-6.1) developed the argument. Claude Opus~5.5 (Anthropic) chec
 The method is Runsheng Liu's~\cite{Liu}: the comparison of the first and second moments of $Q_R$ through the capacities of successive pieces of the path, the hitting estimate of Lemma~\ref{lem:hit} and the occupation-measure lower bound for the capacity of a piece. The existence of $\xi_3(1,1)$ and the estimates~\eqref{eq:lawler} are due to Burdzy and Lawler~\cite{BL90} and Lawler~\cite{Law89,Law98}. Lawler~\cite{Law96} identified the dimension of cut points and Shiraishi~\cite{Shi18} the growth exponent. The formula of Lemma~\ref{lem:energy} is M.~Riesz's~\cite{Lan}. New here are the exponential moment bound of Proposition~\ref{prop:moment} and its product over the pieces in Proposition~\ref{prop:criterion}, which replaces Liu's count of pieces of large capacity.
 
 \section*{Data availability}
-The proof of Theorem~\ref{thm:main} uses the decimal values of the constants displayed in Section~\ref{sec:proof} and no other computation. The \LaTeX{} source of the paper and a Python script are available at \url{https://github.com/yspennstate/brownian-intersection-exponent-bound/tree/v1.1}. The script checks the Green function minimum on a grid, the constancy of the potential in Lemma~\ref{lem:energy} at several points, and every constant in the proof of Theorem~\ref{thm:main}, at sixty significant digits.
+The proof of Theorem~\ref{thm:main} uses the decimal values of the constants displayed in Section~\ref{sec:proof} and no other computation. The \LaTeX{} source of the paper and a Python script are available at \url{https://github.com/yspennstate/brownian-intersection-exponent-bound/tree/v1.2}. The script recomputes the constants of Section~\ref{sec:proof} to sixty significant digits.
 
 \begin{thebibliography}{99}
 \bibitem{BdH} A.~Bovier and F.~den~Hollander, \emph{Metastability: a potential-theoretic approach}, Springer, Cham, 2015.

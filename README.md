@@ -6,7 +6,7 @@ Let ξ₃(1,1) be the intersection exponent of two independent Brownian motions 
 
 so the growth exponent of three-dimensional loop-erased random walk and the Hausdorff dimension of the cut points of a three-dimensional Brownian path are both at least 1.0031.
 
-The proof follows Liu's comparison of the first and second moments of the non-intersection probability and replaces his count of the parts of the path of large capacity by a bound on an exponential moment of the sum of their capacities.
+The proof follows Liu's comparison of the first and second moments of the non-intersection probability and replaces his count of the pieces of the path of large capacity by a bound on an exponential moment of the sum of the capacities of all the pieces.
 
 ## Contents
 
